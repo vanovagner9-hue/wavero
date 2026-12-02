@@ -286,3 +286,14 @@ create or replace view public.public_reviews as
   select id, shop, shop_name, rating, review, tags, created_at, split_part(customer_name, ' ', 1) as name, num
   from public.orders where rating > 0;
 grant select on public.public_reviews to anon, authenticated;
+
+-- ---------- доступ API к таблицам (в новых проектах Supabase его нужно выдать явно) ----------
+-- Что именно можно делать, всё равно решают правила RLS выше.
+grant usage on schema public to anon, authenticated;
+grant select on public.shops, public.products, public.promos to anon, authenticated;
+grant insert, update, delete on public.shops, public.products, public.promos to authenticated;
+grant select on public.orders to authenticated;
+grant select, insert, update on public.profiles to authenticated;
+grant select, insert, update, delete on public.staff to authenticated;
+grant select on public.public_reviews to anon, authenticated;
+grant execute on function public.my_role(), public.my_shop(), public.is_admin(), public.now_ms() to anon, authenticated;
