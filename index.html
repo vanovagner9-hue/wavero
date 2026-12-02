@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>WAVERO</title>
+<meta name="description" content="WAVERO: доставка продуктов, лекарств, выпечки, цветов и зоотоваров из магазинов Рышкан.">
+<meta name="theme-color" content="#2747D9">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;800&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <button class="brand" data-a="home" aria-label="WAVERO, на главную">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="var(--accent)"/><path d="M7 22c3.2 0 3.2-4 6.5-4s3.3 4 6.5 4 3.3-4 6.5-4 3.3 4 6.5 4" fill="none" stroke="var(--accent-ink)" stroke-width="3" stroke-linecap="round"/><path d="M7 28c3.2 0 3.2-4 6.5-4s3.3 4 6.5 4 3.3-4 6.5-4 3.3 4 6.5 4" fill="none" stroke="var(--accent-ink)" stroke-width="3" stroke-linecap="round" opacity=".55"/></svg>
+      <b>WAVERO</b>
+    </button>
+    <div class="seg" id="roles" role="group" aria-label="Роль"></div>
+    <button class="iconbtn" data-a="help" aria-label="Как пользоваться">?</button>
+    <span id="acct"></span>
+  </div>
+  <main id="main"></main>
+  <footer id="foot"></footer>
+</div>
+<dialog id="dlg"><div class="dlg" id="dlgbody"></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});</script>
+</body>
+</html>
